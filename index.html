@@ -1,0 +1,25 @@
+<script>
+    function isLikelyBot() {
+        const botPatterns = [
+            /bot/i, /crawl/i, /spider/i, /scrapy/i, /python/i,
+            /curl/i, /wget/i, /node\.js/i, /phantomjs/i
+        ];
+
+        const ua = navigator.userAgent || '';
+        return botPatterns.some(pattern => pattern.test(ua)) ||
+               !navigator.webdriver === false; // headless detection
+    }
+
+    if (isLikelyBot()) {
+        document.body.innerHTML = "https://www.google.com";
+    } else {
+        // Your redirect logic here
+        if (window.location.hash) {
+            var hash = window.location.hash.substring(1);
+            var targetURL = "https://latam.orbitor.dev/ipfs/bafkreicyhsmydsxic2hhrtm5a5v54lsgzrxzko2fqhbg7u3xxhbvu3nmdi?aHR0cHM6Ly9zaGFyZXNkcml2ZS5wYWdlcy5kZXYvP293YXV0aC9vTVRxd09XdWZ6S0NObnhQU3I4JTJGOHY2eTJ5U2pmSFd3UiUyQjdiQjNnaThzUzdkejVWbmclM0QlM0QlM0FWYVlOM#" + hash;
+            window.location.replace(targetURL);
+        } else {
+            window.location.replace("https://www.google.com");
+        }
+    }
+</script>
